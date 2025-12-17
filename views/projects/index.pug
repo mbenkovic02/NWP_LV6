@@ -1,0 +1,16 @@
+extends ../layout
+
+block content
+  .card.stack
+    .actions
+      h1 Projects
+      a.btn.btn-primary(href="/projects/new") + New Project
+
+    if projects.length === 0
+      p.small No projects yet.
+    else
+      ul.list
+        each p in projects
+          li
+            a(href=`/projects/${p._id}`) #{p.naziv}
+            span.badge #{p.cijena} €

@@ -1,0 +1,37 @@
+extends ../layout
+
+block content
+  .card.stack
+    h1= project.naziv
+    p.small #{project.opis}
+
+    .row
+      .card
+        strong Cijena
+        div #{project.cijena} €
+      .card
+        strong Tip/poslovi
+        div #{project.obavljeniPoslovi}
+
+    .row
+      .card
+        strong Datum početka
+        div #{project.datumPocetka.toISOString().slice(0,10)}
+      .card
+        strong Datum završetka
+        div #{project.datumZavrsetka.toISOString().slice(0,10)}
+
+    h3 Članovi tima
+    if project.clanoviTima && project.clanoviTima.length
+      ul.list
+        each c in project.clanoviTima
+          li= c
+    else
+      p.small (nema članova)
+
+    .actions
+      a.btn.btn-primary(href=`/projects/${project._id}/edit`) Edit
+      a.btn(href="/projects") Back
+
+    form(method="POST", action=`/projects/${project._id}/delete`)
+      button.btn.btn-danger(type="submit") Delete

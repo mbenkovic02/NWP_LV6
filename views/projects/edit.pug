@@ -1,0 +1,52 @@
+extends ../layout
+
+block content
+  - const dp = project.datumPocetka.toISOString().slice(0,10)
+  - const dz = project.datumZavrsetka.toISOString().slice(0,10)
+  - const clanovi = project.clanoviTima && project.clanoviTima.length ? project.clanoviTima : ["", "", ""]
+
+  .card.stack
+    h1 Edit Project
+
+    form(method="POST", action=`/projects/${project._id}/update`).stack
+      .field
+        label Naziv
+        input(type="text", name="naziv", required, value=project.naziv)
+
+      .field
+        label Opis
+        textarea(name="opis", required)= project.opis
+
+      .row
+        .field
+          label Cijena
+          input(type="number", name="cijena", min="0", step="0.01", required, value=project.cijena)
+        .field
+          label Obavljeni poslovi
+          input(type="text", name="obavljeniPoslovi", required, value=project.obavljeniPoslovi)
+
+      .row
+        .field
+          label Datum početka
+          input(type="date", name="datumPocetka", required, value=dp)
+        .field
+          label Datum završetka
+          input(type="date", name="datumZavrsetka", required, value=dz)
+
+      h3 Članovi tima
+      each c, i in clanovi
+        .field
+          label Član #{i + 1}
+          input(type="text", name="clanoviTima", value=c)
+
+      // dodatna prazna polja (opcionalno)
+      .field
+        label Dodatni član
+        input(type="text", name="clanoviTima")
+      .field
+        label Dodatni član
+        input(type="text", name="clanoviTima")
+
+      .actions
+        button.btn.btn-primary(type="submit") Update
+        a.btn(href=`/projects/${project._id}`) Cancel

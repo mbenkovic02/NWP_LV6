@@ -1,0 +1,45 @@
+extends ../layout
+
+block content
+  .card.stack
+    h1 New Project
+
+    form(method="POST", action="/projects").stack
+      .field
+        label Naziv
+        input(type="text", name="naziv", required)
+
+      .field
+        label Opis
+        textarea(name="opis", required)
+
+      .row
+        .field
+          label Cijena
+          input(type="number", name="cijena", min="0", step="0.01", required)
+        .field
+          label Obavljeni poslovi
+          input(type="text", name="obavljeniPoslovi", required)
+
+      .row
+        .field
+          label Datum početka
+          input(type="date", name="datumPocetka", required)
+        .field
+          label Datum završetka
+          input(type="date", name="datumZavrsetka", required)
+
+      h3 Članovi tima
+      .field
+        label Član 1
+        input(type="text", name="clanoviTima")
+      .field
+        label Član 2
+        input(type="text", name="clanoviTima")
+      .field
+        label Član 3
+        input(type="text", name="clanoviTima")
+
+      .actions
+        button.btn.btn-primary(type="submit") Save
+        a.btn(href="/projects") Cancel
